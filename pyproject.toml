@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hn-cli"
+version = "0.1.0"
+description = "A terminal-first CLI for Hacker News"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "ponyfly6", email = "2083323301@qq.com" }]
+keywords = ["hacker-news", "hn", "cli", "terminal", "news"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "click>=8.0",
+    "httpx>=0.27",
+    "PyYAML>=6.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.11.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ponyfly6/hn-cli"
+Repository = "https://github.com/ponyfly6/hn-cli"
+Issues = "https://github.com/ponyfly6/hn-cli/issues"
+
+[project.scripts]
+hn = "hn_cli.cli:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["hn_cli"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
